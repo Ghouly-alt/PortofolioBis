@@ -19,7 +19,9 @@ Loïc est daltonien : chaque état a un texte et un symbole (✔ terminé, ● e
 
 - **Inter Tight** (variable 300–800) : titres et texte. Titres en 500, interlettrage serré (−0,045 em).
 - **Instrument Serif italique** : un ou deux mots par titre, pour le contraste.
-- **JetBrains Mono** : métadonnées (numéros de section, dates, étiquettes), en capitales, 11–12 px.
+- **JetBrains Mono** : métadonnées (numéros de section, dates, étiquettes), en capitales, 12–12,5 px.
+- Texte courant : 17 px, interligne 1,6. Texte secondaire en `--mute` (`#55534D` clair, `#A29F97` sombre), contraste d'environ 7:1.
+- Chaque section ouvre sur une phrase d'explication (`.intro`) en langage simple.
 
 ## Mouvement
 
@@ -27,7 +29,12 @@ Loïc est daltonien : chaque état a un texte et un symbole (✔ terminé, ● e
 - Défilement amorti avec Lenis (repli sur le défilement natif si la librairie ne charge pas).
 - Préchargement « connexion SSH » de 1,5 s, une fois par session.
 - Titres qui montent ligne par ligne à travers un masque ; texte de présentation qui s'allume mot par mot au défilement.
-- Projets : liste éditoriale, aperçu qui suit le curseur, fiche plein écran ouverte en rideau.
+- Projets : liste éditoriale avec la phrase de résumé de chaque projet, fiche plein écran ouverte en rideau. Dans les fiches, les schémas se construisent pièce par pièce, un point parcourt le schéma AGDLP et une jauge se remplit pour le volume du NAS.
+- Kit motion (`[data-mo]`, déclenché à l'entrée dans l'écran) :
+  - « Mon rôle, en un schéma » : 160 collaborateurs → moi → parc matériel, Active Directory, NAS, SharePoint, avec des points qui circulent sur les liaisons.
+  - « Mon trajet » : Troyes → Reims → Villeurbanne → objectif Allemagne · Suisse, ligne qui se trace et étapes qui apparaissent une à une (✔ fait, ● en cours, ○ objectif).
+  - « Côté perso » : qualités et langues en pastilles qui rebondissent, centres d'intérêt avec pictogrammes animés (haltère, terminal, manette, égaliseur).
+- Les contenus du kit viennent du CV de Loïc : ne rien y ajouter qu'il n'ait pas confirmé.
 - Feuille de route : défilement horizontal épinglé (vertical sur mobile).
 - Contact : pied de page qui se dévoile sous le contenu.
 - Thème clair / sombre : révélation circulaire depuis le bouton (View Transitions API).
