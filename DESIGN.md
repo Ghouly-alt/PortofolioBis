@@ -43,3 +43,8 @@ Loïc est daltonien : chaque état a un texte et un symbole (✔ terminé, ● e
 ## Grille
 
 12 colonnes visibles en filets très légers (4 sur mobile), marge latérale 16 px sur mobile, 32 px au-delà de 900 px.
+
+## Contenus
+
+- **CV** : `cv.html` reprend l'artefact « CV Loïc Bodet » (A4, 794 × 1123 px). `CV Bodet Loic.pdf` est imprimé depuis cette page avec Chrome sans en-tête ni pied de page. Le surlignage jaune est un aplat (`box-shadow` inset) : un dégradé s'affiche en rose dans l'aperçu pdf.js.
+- **Veille** : uniquement les 5 dernières actualités, chacune avec un résumé, « Ce que j'en retiens » et le lien vers la source.
