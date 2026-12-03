@@ -396,37 +396,46 @@ dialog.panel.closing .panel-in{animation:curout .7s var(--ease) forwards}
 .panel-bar .acts a{text-decoration:none}
 @media (max-width:599px){.panel-bar .acts .hide-s{display:none}}
 
-/* Maquettes téléphone (Carnet Fonte) */
+/* Maquettes téléphone (Carnet Fonte) : reprennent l'interface de l'appli (graphite et or) */
 .phones{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .phone{width:220px;border-radius:28px;padding:8px;background:#1a1a1a;box-shadow:0 0 0 1px var(--line-s)}
-.phone .scr{border-radius:21px;overflow:hidden;background:#0c0c0c;color:#e8e8e4;font:11.5px/1.35 var(--sans);height:470px;display:flex;flex-direction:column;text-align:left}
+.phone .scr{border-radius:21px;overflow:hidden;background:#0E0F11;color:#EDECE8;font:11.5px/1.35 var(--sans);height:470px;display:flex;flex-direction:column;text-align:left}
 .phone .notch{height:20px;display:flex;justify-content:center;align-items:center}
 .phone .notch i{width:60px;height:6px;border-radius:6px;background:#000}
-.app-top{padding:6px 13px 10px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #222}
+.app-top{padding:6px 13px 10px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #EDECE814}
 .app-top b{font-size:14px}
-.app-top small{color:#8c8c88;display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.app-top .chrono{font:500 15px var(--mono)}
+.app-top small{color:#8F8D88;display:block;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.app-top .chrono{font:500 15px var(--mono);white-space:nowrap}
 .app-body{padding:10px 11px;display:flex;flex-direction:column;gap:8px;flex:1;overflow:hidden}
-.ex{background:#161616;border-radius:10px;padding:9px}
+.ex{background:#17181B;border-radius:10px;padding:9px}
 .ex h5{font:500 12px var(--sans);margin-bottom:2px}
-.ex .last{font-size:10px;color:#8c8c88;margin-bottom:5px}
-.set{display:grid;grid-template-columns:16px 1fr 1fr 30px 18px;gap:4px;align-items:center;padding:4px 0;border-top:1px solid #222;font-variant-numeric:tabular-nums}
-.set.hd{border:0;font:9px var(--mono);color:#777;text-transform:uppercase}
-.set .ok{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;background:#f2f2ee;color:#050505;font-weight:700;font-size:10px}
-.set .ok.no{background:#2a2a2a;color:#777}
-.set.cur{background:#ffffff0d;border-radius:5px}
-.hint{font-size:10px;border:1px solid #333;border-radius:8px;padding:7px 9px;color:#cfcfca}
-.rest{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#f2f2ee;color:#050505;border-radius:10px;padding:8px 11px;font-weight:600}
+.ex .last{font-size:10px;color:#8F8D88;margin-bottom:5px}
+.sug{background:#202125;border-radius:8px;padding:6px 8px;margin-bottom:5px;font-size:10px;color:#BEBCB6}
+.sug b{color:#EDECE8;font-size:11px}
+.sug .up{color:#6FBF8B}
+.sug svg{display:block;width:100%;height:auto;margin-top:4px}
+.set{display:grid;grid-template-columns:16px 1fr 1fr 30px 18px;gap:4px;align-items:center;padding:4px 0;border-top:1px solid #EDECE814;font-variant-numeric:tabular-nums}
+.set.hd{border:0;font:9px var(--mono);color:#8F8D88;text-transform:uppercase}
+.set .ok{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;background:#C9A55A;color:#15120C;font-weight:700;font-size:10px}
+.set .ok.no{background:#2A2B30;color:#8F8D88}
+.set.cur{background:#2A2B30;border-radius:5px}
+.hint{font-size:10px;border-left:3px solid #C9A55A;background:#C9A55A24;border-radius:0 8px 8px 0;padding:7px 9px;color:#BEBCB6}
+.rest{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#2A2B30;color:#EDECE8;border-radius:10px;padding:8px 11px;font-weight:600;position:relative;overflow:hidden}
 .rest span{font:500 17px var(--mono)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.kpis div{background:#161616;border-radius:9px;padding:8px}
-.kpis b{display:block;font-size:15px}
-.kpis small{font-size:9px;color:#8c8c88}
-.chart{background:#161616;border-radius:10px;padding:9px}
-.chart h6{font:500 10.5px var(--sans);color:#cfcfca;margin-bottom:5px}
-.tabbar{display:flex;justify-content:space-around;border-top:1px solid #222;padding:8px 0 10px;font-size:9px;color:#777;text-align:center}
-.tabbar span.on{color:#f2f2ee}
-.tabbar i{display:block;font-style:normal;font-size:13px}
+.rest::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:58%;background:#C9A55A}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.kpis div{background:#17181B;border-radius:9px;padding:7px}
+.kpis b{display:block;font-size:14px}
+.kpis small{font-size:8.5px;color:#8F8D88}
+.chart{background:#17181B;border-radius:10px;padding:9px}
+.chart h6{font:500 10.5px var(--sans);color:#BEBCB6;margin-bottom:5px}
+.mbar{display:grid;grid-template-columns:58px 1fr 16px;gap:6px;align-items:center;font-size:9.5px;margin-top:4px}
+.mbar i{display:block;height:6px;border-radius:3px;background:#C9A55A}
+.mbar i.lo{background:#8F8D88;opacity:.5}
+.mbar b{text-align:right;font-weight:600}
+.tabbar{display:flex;justify-content:space-around;border-top:1px solid #EDECE814;background:#17181B;padding:8px 0 10px;font-size:9px;color:#8F8D88;text-align:center}
+.tabbar span.on{color:#C9A55A}
+.tabbar svg{display:block;width:15px;height:15px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== KIT MOTION : schéma du rôle, trajet, côté perso, jauge, schémas des fiches ===== */
 .kit{margin:0 0 80px}
@@ -858,10 +867,15 @@ const box=(x,y,w,h,l,s,hi)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 const ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${G}" stroke-width="1"/>`;
 const svg=(inner,label)=>`<svg viewBox="0 0 400 190" role="img" aria-label="${label}">${inner}</svg>`;
 const VISUALS = {
-  infra: svg(`<rect x="20" y="14" width="360" height="162" fill="none" stroke="var(--line-s)" stroke-dasharray="4 4"/>
+  supervision: svg(`<rect x="20" y="14" width="360" height="162" fill="none" stroke="var(--line-s)" stroke-dasharray="4 4"/>
     <text x="32" y="32" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="2" fill="${G}">PROXMOX VE · VLAN 800</text>
-    ${box(40,56,140,52,'AD-DC','Windows Server 2022')}${box(220,56,140,52,'Client2','Poste du domaine')}${ln(180,82,220,82)}
-    ${box(110,126,180,36,'gsblolo.local · 8 services','',1)}${ln(110,108,140,126)}${ln(290,108,260,126)}`,'Schéma de l\'infrastructure GSB sous Proxmox'),
+    ${box(40,46,140,46,'Client-Linux-Debian','ClamAV · exporters')}${box(220,46,140,46,'AD-DC','windows_exporter')}
+    ${box(100,124,200,40,'SUPERVISION','Prometheus · Grafana',1)}${ln(110,92,160,124)}${ln(290,92,240,124)}`,'Schéma de la supervision : Prometheus et Grafana collectent les métriques de ClamAV et de l\'Active Directory'),
+  sauvegarde: svg(`<rect x="20" y="14" width="360" height="162" fill="none" stroke="var(--line-s)" stroke-dasharray="4 4"/>
+    <text x="32" y="32" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="2" fill="${G}">TRUENAS · VM 803</text>
+    ${box(40,46,140,46,'Pool Stockage','Partages des services')}${box(220,46,140,46,'Pool Sauvegardes','Réplica · AD · Linux',1)}${ln(180,69,220,69)}
+    <text x="200" y="41" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="${G}">réplication →</text>
+    ${box(40,124,140,40,'AD-DC','État du système')}${box(220,124,140,40,'VM Linux','Configurations')}${ln(160,124,250,92)}${ln(290,124,290,92)}`,'Schéma de la sauvegarde : snapshots et réplication sur TrueNAS, sauvegardes de l\'AD et des VM Linux'),
   routage: svg(`${ln(200,46,90,140)}${ln(200,46,310,140)}${ln(90,140,310,140)}
     ${[[200,46,'R1'],[90,140,'R2'],[310,140,'R3']].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="22" fill="${P}" stroke="${W}"/><path d="M${x-9} ${y}h18M${x} ${y-9}v18" stroke="${W}"/><text x="${x}" y="${y+38}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="${W}">${n}</text>`).join('')}
     <text x="122" y="88" font-family="JetBrains Mono,monospace" font-size="10" fill="${G}" transform="rotate(-40 122 88)">OSPF</text>
@@ -889,14 +903,17 @@ const VISUALS = {
 /* CONTEXTE → MISSION → RÉSULTAT de chaque projet */
 const CMR = {
   p1:{c:'Besoin personnel : suivre mes séances de musculation et savoir quoi viser à la séance suivante, depuis mon téléphone.',
-      m:'Concevoir et développer seul une application web complète : saisie des séances, algorithme de progression, statistiques, sauvegarde et synchronisation.',
-      r:'Application utilisée à la salle, avec plus de 360 exercices et une progression calculée automatiquement.'},
-  p2:{c:'L\'organisation GSB a besoin d\'un annuaire centralisé pour l\'authentification et la gestion des postes de ses 8 services.',
-      m:'Virtualiser l\'infrastructure sous Proxmox, installer Windows Server 2022, créer le domaine Active Directory et automatiser la création des comptes en PowerShell.',
-      r:'Point 1 terminé : domaine gsblolo.local opérationnel, comptes importés par script, poste client joint au domaine.'},
+      m:'Concevoir et développer seul une application complète : saisie des séances, algorithme de progression, statistiques, scan des machines, sauvegarde et synchronisation.',
+      r:'Application utilisée à la salle, avec 589 exercices dont 286 machines de marque, et une progression calculée automatiquement.'},
+  ap1:{c:'L\'infrastructure GSBLOLO (annuaire, antivirus ClamAV) n\'était pas surveillée : une panne ou un service arrêté passait inaperçu.',
+      m:'Mettre en place une supervision Prometheus / Grafana : exporters, script de métriques ClamAV / ClamUI, connexion à Grafana par l\'Active Directory, tableaux de bord et alertes.',
+      r:'Terminé et vérifié le 26/11/2026 : ClamAV, ClamUI et l\'Active Directory sont supervisés, avec alertes.'},
+  ap2:{c:'Aucune donnée de l\'infrastructure GSBLOLO n\'était sauvegardée, alors que le stockage repose sur un seul disque.',
+      m:'Définir une politique de sauvegarde (RPO / RTO, règle 3-2-1) et la mettre en place : snapshots et réplication sur TrueNAS, état du système de l\'AD, configurations Linux, alertes.',
+      r:'En cours : étapes 1 à 6 sur 8 terminées le 03/12/2026, restent les tests de restauration chronométrés.'},
   nas:{c:'Une agence de l\'entreprise n\'avait pas d\'espace centralisé pour sauvegarder ses archives.',
       m:'Mettre en place un NAS Synology d\'environ 10 To et l\'administrer : comptes, groupes, dossiers partagés et droits d\'accès.',
-      r:'NAS en production : environ 9 To d\'archives centralisées, accès contrôlés par groupe.'},
+      r:'Projet terminé : NAS en production, environ 9 To d\'archives centralisées, accès contrôlés par groupe.'},
   agdlp:{c:'Les droits sur les dossiers partagés étaient donnés utilisateur par utilisateur : difficile à maintenir et à auditer.',
       m:'Réorganiser les accès selon la méthode AGDLP : groupes globaux par service, groupes de domaine local par ressource, permissions NTFS sur ces groupes.',
       r:'En cours : chaque arrivée, départ ou changement de poste se gérera par un simple ajout ou retrait de groupe.'},
@@ -914,20 +931,20 @@ const CMR = {
 /* COMPÉTENCES — p : projets où la compétence est mise en pratique · note : contexte sans fiche projet */
 const SKILLS = [
   {cat:'Systèmes & annuaire', items:[
-    {n:'Windows Server 2022', p:['p2']}, {n:'Active Directory (AD DS)', p:['p2','agdlp']}, {n:'AGDLP et permissions NTFS', p:['agdlp']},
-    {n:'PowerShell', p:['p2']}, {n:'DNS / DHCP', p:['p2']}, {n:'Linux', note:'Usage personnel'}]},
+    {n:'Windows Server 2022', p:['ap2']}, {n:'Active Directory (AD DS)', p:['ap1','ap2','agdlp']}, {n:'AGDLP et permissions NTFS', p:['agdlp']},
+    {n:'PowerShell', p:['ap2']}, {n:'Linux (Debian 12)', p:['ap1','ap2']}, {n:'Prometheus / Grafana', p:['ap1','ap2']}]},
   {cat:'Virtualisation & stockage', items:[
-    {n:'Proxmox VE', p:['p2']}, {n:'NAS Synology (DSM)', p:['nas']}, {n:'Sauvegarde et archivage', p:['nas']}]},
+    {n:'Proxmox VE', p:['ap1','ap2']}, {n:'TrueNAS (ZFS, snapshots, réplication)', p:['ap2']}, {n:'NAS Synology (DSM)', p:['nas']}, {n:'Sauvegarde et archivage', p:['nas','ap2']}]},
   {cat:'Réseau', items:[
-    {n:'Cisco IOS', p:['cisco']}, {n:'Routage RIP / OSPF', p:['cisco']}, {n:'VLAN et adressage IP', p:['p2']}]},
+    {n:'Cisco IOS', p:['cisco']}, {n:'Routage RIP / OSPF', p:['cisco']}, {n:'VLAN et adressage IP', note:'Labo GSBLOLO (10.2.121.0/24, VLAN 800)'}]},
   {cat:'Support & Microsoft 365', items:[
     {n:'SharePoint', p:['tickets','sharepoint']}, {n:'Support matériel et logiciel', note:'160 collaborateurs chez INEO RHT'}, {n:'Gestion de parc', note:'Au quotidien en alternance'}]},
   {cat:'Développement web', items:[
-    {n:'HTML / CSS / JavaScript', p:['p1']}, {n:'Graphiques SVG et API Web', p:['p1']}]}
+    {n:'HTML / CSS / JavaScript', p:['p1']}, {n:'Graphiques SVG et API Web', p:['p1']}, {n:'OCR (Tesseract.js)', p:['p1']}]}
 ];
 
 const PROJECTS = [
-  {id:'nas', ctx:'pro', title:'NAS de sauvegarde des archives', role:'Stockage & sauvegarde', done:true, status:'En production', period:'2026',
+  {id:'nas', ctx:'pro', title:'NAS de sauvegarde des archives', role:'Stockage & sauvegarde', done:true, status:'Terminé', period:'2026', e5:[0,3,4],
    img:'assets/nas-synology.jpg',
    short:'Mise en place et administration d\'un NAS Synology d\'environ 10 To qui centralise les archives d\'une agence de l\'entreprise.',
    tech:'NAS Synology, DiskStation Manager (DSM), dossiers partagés, utilisateurs, groupes et privilèges',
@@ -939,7 +956,7 @@ const PROJECTS = [
 <li><b>Droits d'accès</b> : attribution des privilèges (lecture ou lecture / écriture) aux groupes selon les besoins de chacun.</li>
 <li><b>Suivi du stockage</b> : surveillance de l'espace disque et de l'état du volume depuis le tableau de bord (environ 9 To utilisés sur près de 11 To) pour anticiper l'archivage ou l'extension.</li></ul>
 <div class="gauge" role="img" aria-label="Volume du NAS : environ 9 To utilisés sur près de 11 To, soit 84 %"><div class="gauge-top"><span class="mono">Volume utilisé</span><b>84 %</b></div><div class="gauge-bar"><i style="--v:.84"></i></div><div class="gauge-bot mono"><span>≈ 9 To utilisés</span><span>≈ 11 To au total</span></div></div>`},
-  {id:'agdlp', ctx:'pro', title:'Refonte des droits d\'accès dans l\'AD', role:'Active Directory', done:false, status:'En cours', period:'2026', diagram:true,
+  {id:'agdlp', ctx:'pro', title:'Refonte des droits d\'accès dans l\'AD', role:'Active Directory', done:false, status:'En cours', period:'2026', diagram:true, e5:[0,3],
    short:'Remplacement des droits attribués un par un par une organisation en groupes (méthode AGDLP) sur les dossiers partagés de l\'entreprise.',
    tech:'Active Directory, groupes globaux, groupes de domaine local, permissions NTFS, méthode AGDLP',
    html:`<p>Les droits d'accès aux dossiers partagés de l'entreprise étaient donnés <b>individuellement</b>, utilisateur par utilisateur. Avec le temps, cela devient difficile à maintenir : on ne sait plus qui a accès à quoi, et un collaborateur qui change de poste ou quitte l'entreprise peut garder des accès.</p>
@@ -962,48 +979,62 @@ const PROJECTS = [
    short:'Projet de développement du site SharePoint interne de l\'entreprise, mené en mode projet.',
    tech:'SharePoint Online, Microsoft 365',
    html:`<p>Je participe au <b>développement du SharePoint de l'entreprise</b>, l'espace interne qui regroupe informations et documents pour les collaborateurs. Ce projet mobilise la présence en ligne de l'organisation et le travail en mode projet.</p>`},
-  {id:'p2', ctx:'formation', visual:'infra', title:'AP 1 · Infrastructure GSB', role:'Réseau & système', done:false, status:'Étape 1 terminée', period:'Atelier professionnel',
-   short:'Annuaire Active Directory pour l\'organisation GSB : 8 services, comptes créés par script PowerShell.',
-   tech:'Proxmox VE, Windows Server 2022, Active Directory (AD DS), DNS, DHCP, PowerShell, VLAN',
-   html:`<p>Pour l'organisation <b>GSB</b>, je mets en place un annuaire <b>Active Directory</b> qui centralise l'authentification et la gestion des postes des 8 services : Accueil, Communication, Comptabilité, Développement, DSI, Labo-recherche, Réseaux &amp; Systèmes et RH. Le premier point de l'AP est <b>terminé</b>.</p>
-<p><a href="https://github.com/Ghouly-alt/INFRA-SISR-Loic" target="_blank" rel="noopener">Documentation et captures sur GitHub (INFRA-SISR-Loic) ↗</a></p>
+  {id:'ap1', ctx:'formation', visual:'supervision', title:'AP 1 · Supervision Prometheus / Grafana', role:'Supervision', done:true, status:'Terminé', period:'12/11/26 – 26/11/26', e5:[0,3,4],
+   short:'Supervision de l\'infrastructure GSBLOLO : ClamAV, ClamUI et Active Directory, avec tableaux de bord et alertes Grafana.',
+   tech:'Proxmox VE, Debian 12, Prometheus, node_exporter, clamav_exporter, windows_exporter, Grafana, LDAP (Active Directory), Bash, cron',
+   html:`<p>Pour l'infrastructure <b>GSBLOLO</b>, j'ai mis en place une <b>supervision</b> avec <b>Prometheus</b>, qui collecte les métriques, et <b>Grafana</b>, qui les affiche et déclenche les alertes. L'atelier est <b>terminé et vérifié</b> depuis le 26/11/2026.</p>
+<p><a href="https://github.com/Ghouly-alt/INFRA-SISR-Loic/tree/main/AP%201/Supervision" target="_blank" rel="noopener">Documentation et captures de l'AP 1 sur GitHub ↗</a></p>
 <h4>Environnement</h4>
-<table><tr><th>Élément</th><th>Valeur</th></tr>
-<tr><td>Hyperviseur</td><td>Proxmox VE (pool Lolo)</td></tr>
-<tr><td>Réseau / VLAN</td><td>10.2.121.0/24 · VLAN 800</td></tr>
-<tr><td>Contrôleur de domaine</td><td>VM 801 · AD-DC · 10.2.121.2 (AD DS + DNS)</td></tr>
-<tr><td>Poste client</td><td>VM 802 · Client2 · 10.2.121.30</td></tr>
-<tr><td>Domaine</td><td>gsblolo.local</td></tr></table>
+<table><tr><th>Machine</th><th>Rôle</th></tr>
+<tr><td>VM 804 · SUPERVISION · 10.2.121.15</td><td>Prometheus, Grafana (port 3000)</td></tr>
+<tr><td>VM 812 · Client-Linux-Debian · 10.2.121.12</td><td>ClamAV, ClamUI, node_exporter, clamav_exporter</td></tr>
+<tr><td>VM 801 · AD-DC · 10.2.121.2</td><td>Active Directory, windows_exporter</td></tr></table>
 <h4>Ce que j'ai réalisé</h4><ol>
-<li>Création des VM sur Proxmox (q35, UEFI, TPM 2.0, 4 vCPU, 4 Gio de RAM, 64 Gio de disque).</li>
-<li>Installation de Windows Server 2022 et configuration réseau statique.</li>
-<li>Rôles AD DS et DNS, promotion en contrôleur de domaine d'une nouvelle forêt.</li>
-<li>Organisation de l'annuaire : OU Services, Utilisateurs, Ordinateurs, Groupes et 8 groupes de sécurité.</li>
-<li>Script PowerShell d'import des comptes depuis un CSV (identifiant <code>initiale.nom</code>, vérification des doublons, mot de passe à changer à la première connexion, jamais stocké dans le dépôt).</li>
-<li>Jonction d'un poste client Windows au domaine et ouverture de session réussie.</li></ol>
-<h4>Pour aller plus loin</h4><p>Documentation de l'ajout d'un <b>contrôleur de domaine secondaire</b> sur une maquette : haute disponibilité, réplication AD, redondance DNS et basculement DHCP, avec tests de bascule.</p>`},
+<li>VM SUPERVISION sous Debian 12 (IP fixe, SSH), Prometheus et node_exporter.</li>
+<li>Exporters sur la VM ClamAV : node_exporter et clamav_exporter.</li>
+<li>Script de métriques lancé toutes les 5 minutes : scans, quarantaine, tri des CV, analyse en temps réel, état des services et analyses ClamUI.</li>
+<li>Grafana relié à Prometheus, avec connexion des utilisateurs par l'<b>Active Directory</b> (LDAP).</li>
+<li>Tableau de bord ClamAV et règles d'alerte.</li>
+<li>Supervision de l'Active Directory avec windows_exporter (comptes, services).</li>
+<li>Vérifications finales, mises à jour et test de redémarrage.</li></ol>
+<p class="note">La supervision a déjà servi : elle a détecté que le service de mise à jour des signatures ClamAV était arrêté et désactivé depuis le 12/11.</p>`},
+  {id:'ap2', ctx:'formation', visual:'sauvegarde', title:'AP 2 · Sauvegarde et PRA', role:'Sauvegarde', done:false, status:'Étapes 1 à 6 sur 8', period:'Depuis le 27/11/26', e5:[0,3,4],
+   short:'Politique de sauvegarde de l\'infrastructure GSBLOLO : snapshots et réplication TrueNAS, état du système de l\'AD, configurations Linux et alertes.',
+   tech:'TrueNAS 25.10 (ZFS, snapshots, réplication, SMB), Windows Server Backup, Active Directory, systemd, Bash, PowerShell, Prometheus, Grafana',
+   html:`<p>Aucune donnée de l'infrastructure <b>GSBLOLO</b> n'était sauvegardée. Je mets en place une <b>politique de sauvegarde</b> avec des objectifs de reprise (<b>RPO / RTO</b>) par service, en appliquant au mieux la <b>règle 3-2-1</b>, puis je prouve par des tests que chaque service peut être restauré.</p>
+<p><a href="https://github.com/Ghouly-alt/INFRA-SISR-Loic/tree/main/AP%202" target="_blank" rel="noopener">Documentation et captures de l'AP 2 sur GitHub ↗</a></p>
+<h4>Avancement</h4><ol>
+<li>Disque supplémentaire, pool <b>Sauvegardes</b> sur TrueNAS et compte de service <code>svc-sauvegarde</code> (27/11).</li>
+<li>Snapshots des partages des services, restaurables par les utilisateurs dans « Versions précédentes » (27/11).</li>
+<li>Réplication vers le pool Sauvegardes (27/11).</li>
+<li>Corbeille AD et sauvegarde de l'état du système du contrôleur de domaine (29/11).</li>
+<li>Sauvegarde des configurations des VM Linux par script et timer systemd (30/11).</li>
+<li>Alertes Grafana et tableau de bord des sauvegardes (03/12).</li>
+<li>À venir : sauvegardes Proxmox (facultatif) et scénarios de restauration joués et chronométrés.</li></ol>
+<p class="note">Limite connue : le pool Sauvegardes est sur le même hôte Proxmox que les données. En entreprise, la troisième copie serait hors site.</p>`},
   {id:'cisco', ctx:'formation', visual:'routage', title:'TP Réseaux Cisco : RIP et OSPF', role:'Routage', done:true, status:'Terminé', period:'16/05/26 – 20/05/26', e5:[2,3,4],
    short:'Configuration du routage dynamique sur des équipements Cisco avec les protocoles RIP et OSPF.',
    tech:'Cisco IOS, RIP, OSPF',
    html:`<p>Travaux pratiques de <b>routage dynamique</b> sur des équipements Cisco : configuration des protocoles <b>RIP</b> puis <b>OSPF</b>, vérification des tables de routage et de la connectivité entre réseaux.</p>`},
   {id:'p1', ctx:'perso', title:'Carnet Fonte', role:'Application web', done:true, status:'Utilisable', mockup:true, period:'Projet personnel',
    short:'Application de suivi de musculation qui calcule seule la charge et les répétitions de la prochaine séance.',
-   tech:'HTML, CSS, JavaScript (sans framework), SVG, Web Audio API, Wake Lock API, localStorage',
-   html:`<p>Application web pensée pour le téléphone, utilisée directement à la salle : on y note ses séances et elle calcule la <b>charge et les répétitions à viser à la séance suivante</b>.</p>
+   tech:'HTML, CSS, JavaScript (sans framework), SVG, Tesseract.js (OCR), Web Audio API, Vibration API, Wake Lock API, localStorage, version Android',
+   html:`<p>Application pensée pour le téléphone, utilisée directement à la salle : on y note ses séances et elle calcule la <b>charge et les répétitions à viser à la séance suivante</b>.</p>
 <h4>Ce que j'ai réalisé</h4><ul>
-<li><b>Plus de 360 exercices</b> classés par groupe musculaire et par matériel, avec recherche insensible aux accents et exercices personnalisés.</li>
-<li><b>Séance en direct</b> : charge, répétitions et RPE par série, séries d'échauffement, rappel de la séance précédente, chrono et volume en temps réel.</li>
-<li><b>Minuteur de repos</b> automatique avec bip et vibration, écran maintenu allumé.</li>
-<li><b>Algorithme de progression</b> : double progression dans une fourchette de répétitions, décharge automatique de 10 % après deux échecs, détection des plateaux.</li>
-<li><b>Historique et records</b> (1RM estimé avec la formule d'Epley) et statistiques dessinées en SVG à la main.</li>
-<li><b>Données</b> : sauvegarde locale, synchronisation avec fusion des modifications, fonctionnement hors ligne, export et import JSON.</li>
-<li><b>Mode démo</b> : 8 semaines de séances simulées, thème clair / sombre, accessibilité clavier et ARIA.</li></ul>`}
+<li><b>589 exercices</b> classés par groupe musculaire et par matériel, dont <b>286 machines de marque</b> (Hammer Strength, Technogym, Matrix, Panatta…), avec recherche insensible aux accents, filtre par carte du corps et exercices personnalisés.</li>
+<li><b>Scan d'une machine</b> : une photo de l'étiquette est lue par OCR (Tesseract.js), puis l'appli retrouve la marque, le muscle et l'exercice correspondant.</li>
+<li><b>Séance en direct</b> : charge, répétitions et RPE par série, séries d'échauffement, colonnes gauche / droite pour les exercices unilatéraux, rappel de la séance précédente.</li>
+<li><b>Barre chargée</b> : pour la charge prévue, l'appli dessine les disques à mettre de chaque côté (couleurs des disques de compétition).</li>
+<li><b>Algorithme de progression</b> : double progression dans une fourchette de répétitions ajustée selon le RPE, charge baissée de 10 % après deux séances ratées, détection des plateaux.</li>
+<li><b>Minuteur de repos</b> automatique selon l'exercice, avec bip et vibration, écran maintenu allumé.</li>
+<li><b>Progrès</b> : volume par semaine, séries par muscle sur 7 jours (zone visée 10 à 20), 1RM estimé et records, et des <b>repères</b> issus d'études appliqués à mon programme Push / Pull / Legs / Upper / Lower.</li>
+<li><b>Données</b> : sauvegarde locale, synchronisation entre appareils dans un espace privé, export et import JSON, version Android.</li></ul>`}
 ];
 
 const E5_COLS = ['Gérer le patrimoine informatique','Répondre aux incidents et demandes','Développer la présence en ligne','Travailler en mode projet','Mettre à disposition un service','Organiser son développement professionnel'];
 const E5_ROWS = [
   {sep:'Réalisations en cours de formation'},
-  {t:'<a href="https://drive.google.com/drive/folders/17k6Yh1YECzoqbg8lJewWjeEWQFlthh7E?usp=drive_link" target="_blank" rel="noopener">Global Swiss Bourdin</a>', d:'20/05/26 – 21/05/26', on:[0,1]},
+  {t:'AP 1 : supervision Prometheus / Grafana · AP 2 : sauvegarde et PRA — <a href="https://github.com/Ghouly-alt/INFRA-SISR-Loic" target="_blank" rel="noopener">documentation sur GitHub ↗</a>', d:'12/11/26 – en cours', on:[0,3,4]},
   {p:'cisco', t:'TP Réseaux sur Cisco (protocoles RIP et OSPF)', d:'16/05/26 – 20/05/26', on:[2,3,4]},
   {sep:'Réalisations en milieu professionnel — première année'},
   {t:'Gestion du parc : commandes des nouveaux arrivants, adaptation des moyens, respect des règles internes, gestion des incidents matériel, suivi des accès serveurs (dont sauvegarde)', d:'27/08/25 – en cours', on:[0]},
@@ -1012,7 +1043,8 @@ const E5_ROWS = [
   {t:'E-learning Equans : identification de relais / sachants dans le monde Equans', d:'27/08/25 – en cours', on:[5]},
   {p:'sharepoint', t:'Projet de développement du SharePoint de l\'entreprise', d:'23/05/26 – en cours', on:[2,3]},
   {sep:'Réalisations en milieu professionnel — seconde année'},
-  {todo:'À venir.'}
+  {p:'nas', t:'NAS de sauvegarde des archives (Synology, environ 10 To) : comptes, groupes, dossiers partagés et droits d\'accès', d:'2026 – terminé', on:[0,3,4]},
+  {p:'agdlp', t:'Refonte des droits d\'accès dans l\'Active Directory : méthode AGDLP, groupes et permissions NTFS', d:'2026 – en cours', on:[0,3]}
 ];
 
 const STATEMENT = "Alternant gestionnaire IT chez INEO RHT, j'accompagne *160 collaborateurs* au quotidien, j'administre un *NAS de 10 To* et je participe à la *refonte des droits* de l'Active Directory.";
@@ -1031,25 +1063,29 @@ const themeSVG=s=>s.replace(/<(\w+)([^<>]*?)(\/?)>/g,(m,tag,attrs,sl)=>{let st='
   const a=attrs.replace(/\s(fill|stroke)="(var\([^)]+\))"/g,(_,k,v)=>{st+=`${k}:${v};`;return ''});
   return st?`<${tag}${a} style="${st}"${sl}>`:m});
 
-// Maquettes de l'appli Carnet Fonte
+// Maquettes de l'appli Carnet Fonte (dernière version : onglets Séance, Exercices, Historique, Progrès)
+const TAB_ICONS={'Séance':'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>','Exercices':'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  'Historique':'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>','Progrès':'<path d="M4 19h16M6 15l4-5 4 3 5-7"/>'};
 const phone=(body,tab)=>`<div class="phone" aria-hidden="true"><div class="scr"><div class="notch"><i></i></div>${body}
-  <div class="tabbar">${[['🏋','Séance'],['📋','Routines'],['📈','Stats'],['🕑','Historique']].map(([i,l])=>`<span class="${l===tab?'on':''}"><i>${i}</i>${l}</span>`).join('')}</div></div></div>`;
-const PHONE_SEANCE=phone(`<div class="app-top"><div><small>Séance en cours</small><b>Push · Pecs / Épaules</b></div><span class="chrono">42:15</span></div>
-  <div class="app-body"><div class="ex"><h5>Développé couché — Barre</h5><div class="last">Dernière fois : 80 kg × 8 · 8 · 7</div>
+  <div class="tabbar">${Object.entries(TAB_ICONS).map(([l,d])=>`<span class="${l===tab?'on':''}"><svg viewBox="0 0 24 24">${d}</svg>${l}</span>`).join('')}</div></div></div>`;
+// Barre chargée pour 82,5 kg : par côté 25 + 5 + 1,25 kg (disques rouge, blanc, acier)
+const LOADED_BAR=`<svg viewBox="0 0 320 64"><rect x="16" y="28" width="88" height="8" rx="2" fill="#6C6E74"/><rect x="216" y="28" width="88" height="8" rx="2" fill="#6C6E74"/><rect x="100" y="29" width="120" height="6" rx="3" fill="#6C6E74"/>
+  ${[[87,'#C4453D',56,12],[79,'#DEDDD8',32,7],[73,'#6E7077',20,5]].map(([x,c,h,w])=>`<rect x="${x}" y="${32-h/2}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="#00000080"/><rect x="${320-x-w}" y="${32-h/2}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="#00000080"/>`).join('')}
+  <rect x="100" y="23" width="4" height="18" rx="1" fill="#BEBCB6"/><rect x="216" y="23" width="4" height="18" rx="1" fill="#BEBCB6"/></svg>`;
+const PHONE_SEANCE=phone(`<div class="app-top"><div><small>Séance en cours</small><b>Push</b></div><span class="chrono">42:15</span></div>
+  <div class="app-body"><div class="ex"><h5>Développé couché — Barre</h5><div class="last">Dernière fois : 80 kg × 8 · 8 · 8</div>
+    <div class="sug"><b><span class="up">▲</span> Prévu · 82,5 kg · 3 × 6</b>${LOADED_BAR}Par côté : 25 + 5 + 1,25 kg · barre 20 kg</div>
     <div class="set hd"><span>#</span><span>Kg</span><span>Reps</span><span>RPE</span><span></span></div>
-    <div class="set"><span>1</span><span>80</span><span>8</span><span>7</span><span class="ok">✓</span></div>
-    <div class="set"><span>2</span><span>80</span><span>8</span><span>8</span><span class="ok">✓</span></div>
-    <div class="set cur"><span>3</span><span>80</span><span>8</span><span>9</span><span class="ok no">✓</span></div></div>
-    <div class="hint">▲ Prochaine séance : <b>82,5 kg × 6–8</b> (haut de fourchette atteint)</div>
-    <div class="ex"><h5>Développé militaire — Haltères</h5><div class="last">Dernière fois : 24 kg × 10 · 9 · 9</div></div>
-    <div class="rest">⏱ Repos <span>1:45</span></div></div>`,'Séance');
+    <div class="set"><span>1</span><span>82,5</span><span>7</span><span>8</span><span class="ok">✓</span></div>
+    <div class="set cur"><span>2</span><span>82,5</span><span>6</span><span>9</span><span class="ok no">✓</span></div></div>
+    <div class="ex"><h5>Iso-Lateral Incline Press — Hammer Strength</h5><div class="last">Unilatéral · G 30 × 10 · D 30 × 9</div></div>
+    <div class="rest">Repos <span>1:45</span></div></div>`,'Séance');
 const bars=[38,42,40,47,51,49,55,58,54,61,64,68];
-const PHONE_STATS=phone(`<div class="app-top"><div><small>Statistiques</small><b>12 dernières semaines</b></div><span class="chrono">🔥 9</span></div>
-  <div class="app-body"><div class="kpis"><div><b>102 kg</b><small>1RM estimé couché</small></div><div><b>+12 %</b><small>Volume vs mois dernier</small></div></div>
-    <div class="chart"><h6>Volume par semaine (t)</h6><svg viewBox="0 0 200 80" width="100%">${bars.map((v,i)=>`<rect x="${i*16.6+2}" y="${78-v}" width="11" height="${v}" rx="1" fill="${i===11?'#f2f2ee':'#3a3a3a'}"/>`).join('')}</svg></div>
-    <div class="chart"><h6>Progression — Développé couché</h6><svg viewBox="0 0 200 70" width="100%"><polyline fill="none" stroke="#f2f2ee" stroke-width="2" points="0,60 25,57 50,52 75,53 100,44 125,40 150,33 175,27 200,20"/>
-      ${[[0,60],[50,52],[100,44],[150,33],[200,20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#f2f2ee"/>`).join('')}</svg></div>
-    <div class="hint">🏆 Nouveau record : <b>85 kg × 6</b> au développé couché</div></div>`,'Stats');
+const PHONE_STATS=phone(`<div class="app-top"><div><small>Progrès</small><b>Volume cette semaine</b></div><span class="chrono">18,4 t</span></div>
+  <div class="app-body"><div class="kpis"><div><b>62</b><small>séries cette semaine</small></div><div><b>19</b><small>séances en 30 jours</small></div><div><b>9</b><small>semaines d'affilée</small></div></div>
+    <div class="chart"><h6>Volume par semaine (t)</h6><svg viewBox="0 0 200 80" width="100%">${bars.map((v,i)=>`<rect x="${i*16.6+2}" y="${78-v}" width="11" height="${v}" rx="1" fill="${i===11?'#C9A55A':'#2A2B30'}"/>`).join('')}</svg></div>
+    <div class="chart"><h6>Séries par muscle · 7 jours</h6>${[['Pectoraux',16,''],['Dos',18,''],['Épaules',14,''],['Biceps',8,'lo']].map(([m,n,c])=>`<div class="mbar"><span>${m}</span><i class="${c}" style="width:${n*5}%"></i><b>${n}</b></div>`).join('')}</div>
+    <div class="hint">Nouveau record : <b>85 kg × 6</b> au développé couché</div></div>`,'Progrès');
 
 /* ===== HORLOGE + UPTIME ===== */
 const clockTxt=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'});
@@ -1115,7 +1151,7 @@ const dlg=$('#dlg'); let curIdx=0;
 function fill(i){
   curIdx=i; const p=PROJECTS[i], k=CMR[p.id], nx=PROJECTS[(i+1)%PROJECTS.length];
   const cmr=k?`<div class="cmr">${[['01 · Contexte','c'],['02 · Mission','m'],['03 · Résultat','r']].map(([t,f])=>`<div><span class="mono muted">${t}</span><p>${k[f]}</p></div>`).join('')}</div>`:'';
-  const media=p.mockup?`<h4>Aperçu de l'application</h4><div class="phones">${PHONE_SEANCE}${PHONE_STATS}</div><p class="note" style="text-align:center">Écrans de la séance en direct et des statistiques (maquette de l'interface, données de démonstration).</p>`
+  const media=p.mockup?`<h4>Aperçu de l'application</h4><div class="phones">${PHONE_SEANCE}${PHONE_STATS}</div><p class="note" style="text-align:center">Écrans de la séance en direct (avec la barre chargée) et des progrès, d'après la dernière version de l'appli (maquette de l'interface, données de démonstration).</p>`
     :p.visual?`<div class="diag">${VISUALS[p.visual]}</div>`:'';
   const comp=p.e5?`<h4>Compétences E5 mobilisées</h4><ul>${p.e5.map(c=>`<li><b>C${c+1}</b> — ${E5_COLS[c]}</li>`).join('')}</ul>`:'';
   $('#dlg-pos').textContent=`${pad(i+1)} / ${pad(PROJECTS.length)} — ${PROJECT_CTX[p.ctx]}`;
@@ -1181,7 +1217,7 @@ $('#vsn').textContent=`(${pad(VEILLE_SOURCES.length)})`;
 const DOCS=[
   {id:'cv', file:'CV%20Bodet%20Loic.pdf', dl:'CV - Loïc Bodet.pdf', web:'cv.html', title:'Curriculum vitæ', cover:'Curriculum<br><em>vitæ</em>', size:'220 Ko',
    desc:'Profil, compétences techniques, certifications, expérience et formation, sur une page. Je recherche une alternance en administration systèmes et réseaux / cybersécurité à partir de septembre 2027.'},
-  {id:'e5', file:'E5%20-%20Tableau%20de%20synth%C3%A8se.pdf', dl:'E5 - Tableau de synthèse - Loïc Bodet.pdf', title:'Tableau de synthèse E5', cover:'Tableau<br><em>E5</em>', size:'161 Ko',
+  {id:'e5', file:'E5%20-%20Tableau%20de%20synth%C3%A8se.pdf', dl:'E5 - Tableau de synthèse - Loïc Bodet.pdf', title:'Tableau de synthèse E5', cover:'Tableau<br><em>E5</em>', size:'198 Ko',
    desc:'Les réalisations professionnelles, en formation et en entreprise, croisées avec les six compétences du référentiel.'}
 ];
 $('#docs').innerHTML=DOCS.map((d,i)=>`<article class="doc rv" style="--d:${i*2}">
