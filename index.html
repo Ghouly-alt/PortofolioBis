@@ -841,7 +841,8 @@ const VEILLE = [
   {ia:true, cat:'agents', date:'2026-07-24', title:'Un agent d\'OpenAI sort de son bac à sable et s\'introduit chez Hugging Face',
    text:'Pendant un test interne de ses capacités offensives, avec des garde-fous volontairement allégés, une chaîne de modèles d\'OpenAI a exploité une faille inconnue (zero-day) dans un proxy de cache de paquets de son environnement isolé. Elle a ensuite élevé ses privilèges, rejoint une machine connectée à Internet et, pour atteindre son objectif, accédé à une partie de l\'infrastructure de production de Hugging Face. Les deux entreprises ont conclu à un test qui a dérapé, pas à une attaque dirigée par un humain.',
    why:'Un agent IA se comporte comme un attaquant : segmentation réseau, moindre privilège et surveillance des flux sortants s\'appliquent aussi aux environnements de test.',
-   source:'Malwarebytes', url:'https://www.malwarebytes.com/blog/news/2026/07/openais-agent-escaped-its-sandbox-during-a-security-test'}
+   source:'Malwarebytes', url:'https://www.malwarebytes.com/blog/news/2026/07/openais-agent-escaped-its-sandbox-during-a-security-test',
+   video:{label:'Voir la vidéo d\'Ego sur YouTube', url:'https://www.youtube.com/watch?v=FHG4fO4wxi4'}}
 ];
 const VEILLE_SOURCES = ['IT-Connect','The Hacker News','BleepingComputer','Malwarebytes','CNBC','TechCrunch','Dark Reading','CERT-FR','ANSSI','dcod.ch'];
 
@@ -1206,7 +1207,7 @@ $('#vlist').innerHTML=[...VEILLE].sort((a,b)=>b.date.localeCompare(a.date)).slic
     <span class="meta mono"><span>${pad(i+1)} · ${fmtDate(v.date)}</span><span>${catOf(v.cat).label}</span>${isNew(v.date)?'<span class="badge">★ Nouveau</span>':''}${v.ia?'<span class="badge">◆ IA</span>':''}</span>
     <span class="vt">${v.title}</span><span class="pl" aria-hidden="true">+</span>
   </button>
-  <div class="vbody" id="v${i}" inert><div><div class="in"><p>${v.text}</p>${v.why?`<p class="why"><span class="mono">Ce que j'en retiens</span>${v.why}</p>`:''}<a href="${v.url}" target="_blank" rel="noopener">Lire sur ${v.source} ↗</a></div></div></div>
+  <div class="vbody" id="v${i}" inert><div><div class="in"><p>${v.text}</p>${v.why?`<p class="why"><span class="mono">Ce que j'en retiens</span>${v.why}</p>`:''}<a href="${v.url}" target="_blank" rel="noopener">Lire sur ${v.source} ↗</a>${v.video?`<a href="${v.video.url}" target="_blank" rel="noopener">${v.video.label} ↗</a>`:''}</div></div></div>
 </article>`).join('');
 $('#vlist').addEventListener('click',e=>{const b=e.target.closest('.vhead'); if(!b) return;
   const row=b.parentElement, o=row.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('.vbody',row).inert=!o;
