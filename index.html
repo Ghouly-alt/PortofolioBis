@@ -166,6 +166,9 @@ main{position:relative;z-index:1;background:var(--paper)}
 @media (min-width:900px){.hero-b{grid-template-columns:1fr auto}}
 .giant{margin-top:auto;padding-top:24px;font-weight:500;font-size:min(15.2vw,21svh);line-height:.9;letter-spacing:-.06em;white-space:nowrap;overflow:hidden;padding-bottom:.04em;user-select:none}
 .giant .ch{display:inline-block;font-variation-settings:"wght" var(--w,500);transition:font-variation-settings .35s var(--out)}
+/* Le texte en dégradé n'est peint que dans la boîte de la lettre. Le tréma du ï déborde de sa chasse étroite :
+   on agrandit la boîte (haut et côtés) et on compense par des marges négatives, sans changer l'espacement ni la hauteur de ligne */
+.giant .ch{padding:.2em .12em 0;margin:-.2em -.12em 0}
 .js .giant .ch{transform:translateY(105%);transition:transform 1.4s var(--out),font-variation-settings .35s var(--out);transition-delay:calc(var(--i) * 45ms + .25s),0s}
 .js .ready .giant .ch{transform:none}
 /* Apparition du nom : un dégradé de couleur balaie chaque lettre puis se pose sur l'encre */
