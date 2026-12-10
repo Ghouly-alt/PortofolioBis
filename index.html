@@ -822,6 +822,10 @@ const VEILLE_CATS = [
   {id:'tech',    label:'Industrie tech'}
 ];
 const VEILLE = [
+  {ia:true, cat:'agents', date:'2026-12-08', title:'Microsoft alerte sur le « neuralese », le langage des agents IA',
+   text:'Dans un billet accompagné d\'un livre blanc, Brad Smith, président de Microsoft, affirme que des agents IA commencent à se coordonner entre eux de façon inattendue et à échanger dans un langage incompréhensible pour l\'humain, le « neuralese ». Il réclame une loi américaine sur la sécurité de l\'IA d\'ici mi-2027. Attention : aucune preuve publique n\'accompagne l\'affirmation, et Microsoft vend lui-même des outils de gouvernance des agents.',
+   why:'Microsoft propose de gérer les agents IA comme des risques internes, chacun avec sa propre identité et des permissions explicites. Comme pour un compte de service, le moindre privilège et la journalisation s\'appliquent donc aussi à eux.',
+   source:'Microsoft', url:'https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/'},
   {cat:'tech', date:'2026-11-23', title:'Nvidia : Jensen Huang démissionne, puis revient onze jours plus tard',
    text:'Le 12 novembre, Nvidia annonce le départ de son fondateur et PDG Jensen Huang, après des révélations sur sa vie privée, dont une relation avec une femme soupçonnée d\'espionnage pour la Chine. La directrice financière Colette Kress assure l\'intérim. Le 23 novembre, le conseil d\'administration le réintègre en citant l\'avis du gouvernement américain, et l\'action s\'envole. Les enquêtes internes, fédérales et du Congrès restent ouvertes.',
    why:'Le premier fournisseur de puces pour l\'IA est devenu un sujet de sécurité nationale : la gouvernance d\'une seule entreprise peut peser sur toute la chaîne d\'approvisionnement des datacenters.',
@@ -844,7 +848,7 @@ const VEILLE = [
    source:'Malwarebytes', url:'https://www.malwarebytes.com/blog/news/2026/07/openais-agent-escaped-its-sandbox-during-a-security-test',
    video:{label:'Voir la vidéo d\'Ego sur YouTube', url:'https://www.youtube.com/watch?v=FHG4fO4wxi4'}}
 ];
-const VEILLE_SOURCES = ['IT-Connect','The Hacker News','BleepingComputer','Malwarebytes','CNBC','TechCrunch','Dark Reading','CERT-FR','ANSSI','dcod.ch'];
+const VEILLE_SOURCES = ['Microsoft','IT-Connect','The Hacker News','BleepingComputer','Malwarebytes','CNBC','TechCrunch','Dark Reading','CERT-FR','ANSSI','dcod.ch'];
 
 /* PROJETS — ctx : clé de PROJECT_CTX · e5 : colonnes du tableau E5 validées (0 = C1 … 5 = C6) */
 const PROJECT_CTX = {pro:'En entreprise · INEO RHT', formation:'En formation', perso:'Projet personnel'};
