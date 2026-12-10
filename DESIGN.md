@@ -32,7 +32,7 @@ Loïc est daltonien : chaque état a un texte et un symbole (✔ terminé, ● e
 - Projets : liste éditoriale avec la phrase de résumé de chaque projet, fiche plein écran ouverte en rideau. Dans les fiches, les schémas se construisent pièce par pièce, un point parcourt le schéma AGDLP et une jauge se remplit pour le volume du NAS.
 - Kit motion (`[data-mo]`, déclenché à l'entrée dans l'écran) :
   - « Mon rôle, en un schéma » : 160 collaborateurs → moi → parc matériel, Active Directory, NAS, SharePoint, avec des points qui circulent sur les liaisons.
-  - « Comment tout a commencé » (Parcours, avant « Mon trajet ») : trois cartes numérotées 01 → 03, jeux vidéo → sciences du numérique en 1ère → premier PC monté soi-même, avec pictogrammes animés (manette, terminal, tour de PC au ventilateur qui tourne). Texte donné par Loïc le 10/12/2026.
+  - « Comment tout a commencé » (Parcours, avant « Mon trajet ») : trois cartes numérotées 01 → 03, jeux vidéo → spécialité NSI en 1ère → premier PC monté soi-même, avec pictogrammes animés (manette, terminal, tour de PC au ventilateur qui tourne). Texte donné par Loïc le 10/12/2026.
   - « Mon trajet » : Troyes → Reims → Villeurbanne → objectif Allemagne · Suisse, ligne qui se trace et étapes qui apparaissent une à une (✔ fait, ● en cours, ○ objectif).
   - « Côté perso » : qualités et langues en pastilles qui rebondissent, centres d'intérêt avec pictogrammes animés (haltère, terminal, manette, égaliseur).
 - Les contenus du kit viennent du CV de Loïc : ne rien y ajouter qu'il n'ait pas confirmé.
