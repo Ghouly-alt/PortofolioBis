@@ -21,7 +21,7 @@
 /* ===== TOKENS ===== */
 :root{
   --paper:#ECEAE4; --paper-2:#E2DFD8; --ink:#121211; --mute:#55534D;
-  --line:rgba(18,18,17,.14); --line-s:rgba(18,18,17,.32); --line-f:rgba(18,18,17,.055); --ascii:.13;
+  --line:rgba(18,18,17,.14); --line-s:rgba(18,18,17,.32); --line-f:rgba(18,18,17,.055); --ascii:.2;
   --accent:#FF4F1F;
   --sans:'Inter Tight',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.76,0,.24,1); --out:cubic-bezier(.16,1,.3,1);
@@ -30,10 +30,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#0F0F0E; --paper-2:#181817; --ink:#ECEAE4; --mute:#A29F97;
-  --line:rgba(236,234,228,.14); --line-s:rgba(236,234,228,.32); --line-f:rgba(236,234,228,.045); --ascii:.1; --accent:#FF6A3D; color-scheme:dark}}
+  --line:rgba(236,234,228,.14); --line-s:rgba(236,234,228,.32); --line-f:rgba(236,234,228,.045); --ascii:.15; --accent:#FF6A3D; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0F0F0E; --paper-2:#181817; --ink:#ECEAE4; --mute:#A29F97;
-  --line:rgba(236,234,228,.14); --line-s:rgba(236,234,228,.32); --line-f:rgba(236,234,228,.045); --ascii:.1; --accent:#FF6A3D; color-scheme:dark}
+  --line:rgba(236,234,228,.14); --line-s:rgba(236,234,228,.32); --line-f:rgba(236,234,228,.045); --ascii:.15; --accent:#FF6A3D; color-scheme:dark}
 @media (min-width:900px){:root{--g:32px; --gap:20px}}
 
 /* ===== BASE ===== */
@@ -1340,20 +1340,22 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); 
   const h=a.getAttribute('href'); if(h.length<2) return; e.preventDefault(); if(menu.classList.contains('open')) setMenu(false);
   setTimeout(()=>scrollToHash(h),menu.classList.contains('open')?0:0); history.replaceState(null,'',h)});
 
-/* ===== FOND ASCII : champ de densité à l'encre qui dérive lentement =====
-   Chaque case de la grille reçoit un caractère de RAMP selon la valeur d'un champ (somme de sinus).
-   Le fond reste fixe à l'écran (comme l'ancienne grille) et se densifie autour du curseur. Mouvement réduit : image fixe. */
+/* ===== FOND ASCII : courbes de niveau (style « topographie ») =====
+   Un relief imaginaire (somme de trois ondes sinus) est découpé en niveaux. Les cases traversées par une
+   courbe de niveau reçoivent un caractère qui suit sa direction (- \ | /), pour des lignes continues
+   d'une case d'épaisseur. Le relief dérive lentement et se soulève autour du curseur. Le fond reste fixe à l'écran. Mouvement réduit : image fixe. */
 (()=>{
   const cv=document.getElementById('ascii-bg'); if(!cv||!cv.getContext) return;
   const ctx=cv.getContext('2d');
-  const RAMP=' .:+*#%@';               // du plus clair au plus dense (pas de traits horizontaux, qui font des stries)
+  const DIR='-\\|/';                  // caractère selon la direction de la courbe : horizontale, descendante, verticale, montante
+  const STEP=1.7, LINE=.45;            // courbes par unité de relief ; demi-épaisseur d'une courbe, en cases
   const FS=14, LH=18;                  // taille des caractères et interligne (px)
-  const FPS=12, MAX_FPS=30;            // dérive lente à 12 images/s ; jamais plus de 30 redessins/s, même quand le curseur bouge
-  const CURSOR_R=140, CURSOR_INK=.55;
+  const FPS=12, MAX_FPS=30;            // dérive à 12 images/s ; jamais plus de 30 redessins/s, même quand le curseur bouge
+  const CURSOR_R=130, CURSOR_LIFT=1.3; // rayon (px) et hauteur de la bosse sous le curseur
   const root=document.documentElement;
   let W=0,H=0,cw=8,cols=0,rows=0,ink='#121211',t=Math.random()*100,lastT=0,lastD=0,dirty=true,mx=-1e4,my=-1e4;
-  // Termes du champ précalculés : par colonne (cA, cS, cC), et distance au centre de l'onde par case (rad)
-  let cA=new Float32Array(0), cS=cA, cC=cA, rad=cA;
+  // Termes du relief précalculés par colonne : cA = première onde, cS/cC = sinus et cosinus de la troisième
+  let cA=new Float32Array(0), cS=cA, cC=cA, K=cA; // K = relief × STEP pour chaque case (une ligne et une colonne de plus pour les voisins)
   const readInk=()=>{ink=getComputedStyle(root).getPropertyValue('--ink').trim()||ink};
   function resize(){
     const dpr=Math.min(window.devicePixelRatio||1,1.5);
@@ -1362,33 +1364,41 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); 
     ctx.font=`400 ${FS}px ${getComputedStyle(root).getPropertyValue('--mono')}`;
     ctx.textBaseline='top';
     cw=ctx.measureText('M').width||8; cols=Math.ceil(W/cw)+1; rows=Math.ceil(H/LH)+2;
-    cA=new Float32Array(cols); cS=new Float32Array(cols); cC=new Float32Array(cols); rad=new Float32Array(cols*rows);
-    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) rad[r*cols+c]=Math.hypot(c-cols*.68,(r-rows*.35)*1.8)*.12;
+    cA=new Float32Array(cols+1); cS=new Float32Array(cols+1); cC=new Float32Array(cols+1); K=new Float32Array((cols+1)*(rows+1));
   }
   function draw(){
     ctx.clearRect(0,0,W,H); ctx.fillStyle=ink;
-    const n=RAMP.length-1, tr=t*.7;
-    for(let c=0;c<cols;c++){cA[c]=Math.sin(c*.085+t*.55); const p=c*.045+t*.25; cS[c]=Math.sin(p); cC[c]=Math.cos(p)}
-    const cursor=mx>-1e3;
-    for(let r=0;r<rows;r++){
-      const py=r*LH, rB=Math.sin(r*.16-t*.4), q=r*.11, sq=Math.sin(q), cq=Math.cos(q), o=r*cols;
-      const near=cursor&&Math.abs(py+LH/2-my)<CURSOR_R;
-      let line='';
-      for(let c=0;c<cols;c++){
-        // somme de quatre ondes, ramenée entre 0 et 1 (sin(a+b) développé pour réutiliser les colonnes)
-        let v=(cA[c]+rB+cS[c]*cq+cC[c]*sq+Math.sin(rad[o+c]-tr))/8+.5;
-        v=(v-.42)/.58;                                                // la partie claire du champ reste vide
-        if(near){const d=Math.hypot(c*cw+cw/2-mx,py+LH/2-my); if(d<CURSOR_R) v+=(1-d/CURSOR_R)**2*CURSOR_INK}
-        line+=v<=0?' ':RAMP[Math.min(n,Math.ceil(v*n))];
+    const C=cols+1, cursor=mx>-1e3;
+    for(let c=0;c<C;c++){cA[c]=Math.sin(c*.07+t*.12); const p=c*.05+t*.07; cS[c]=Math.sin(p); cC[c]=Math.cos(p)}
+    // 1) relief de chaque case (sin(a+b) développé pour réutiliser les colonnes), plus la bosse du curseur
+    for(let r=0;r<=rows;r++){
+      const py=r*LH+LH/2, rB=Math.sin(r*.16-t*.09), q=r*.05, sq=Math.sin(q), cq=Math.cos(q), o=r*C;
+      const near=cursor&&Math.abs(py-my)<CURSOR_R;
+      for(let c=0;c<C;c++){
+        let v=cA[c]+rB+cS[c]*cq+cC[c]*sq;
+        if(near){const d=Math.hypot(c*cw+cw/2-mx,py-my); if(d<CURSOR_R) v+=(1-d/CURSOR_R)**2*CURSOR_LIFT}
+        K[o+c]=v*STEP;
       }
-      ctx.fillText(line,0,py);
+    }
+    // 2) une case est sur une courbe si sa distance au niveau entier le plus proche, divisée par la pente, est sous LINE
+    for(let r=0;r<rows;r++){
+      const o=r*C; let line='';
+      for(let c=0;c<cols;c++){
+        const k=K[o+c], gx=K[o+c+1]-k, gy=K[o+C+c]-k, g=Math.hypot(gx,gy);
+        const dk=Math.abs(k-Math.round(k));
+        if(g<1e-4||dk/g>=LINE){line+=' ';continue}
+        // direction de la courbe = perpendiculaire à la pente, mesurée en pixels (cases non carrées)
+        let a=Math.atan2(gx/cw,-gy/LH); if(a<0) a+=Math.PI;
+        line+=DIR[Math.round(a/(Math.PI/4))%4];
+      }
+      ctx.fillText(line,0,r*LH);
     }
     dirty=false;
   }
   function loop(now){
     requestAnimationFrame(loop);
     if(document.hidden) return;
-    if(now-lastT>=1000/FPS){t+=Math.min(now-lastT,250)/1000*.5; lastT=now; dirty=true}
+    if(now-lastT>=1000/FPS){t+=Math.min(now-lastT,250)/1000; lastT=now; dirty=true}
     if(dirty&&now-lastD>=1000/MAX_FPS){lastD=now; draw()}
   }
   const repaint=()=>{readInk(); draw()};

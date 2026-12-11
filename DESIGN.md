@@ -43,7 +43,7 @@ Loïc est daltonien : chaque état a un texte et un symbole (✔ terminé, ● e
 
 ## Fond et grille
 
-- **Fond ASCII** (depuis le 11/12/2026, remplace les filets de colonnes) : `<canvas class="ascii-bg">` fixe derrière le contenu. Champ de densité (somme de quatre ondes sinus) rendu en JetBrains Mono 14 px, interligne 18 px, avec la palette ` .:+*#%@` (pas de tirets : ils dessinent des stries). Encre `--ink`, opacité `--ascii` (.13 en clair, .1 en sombre). Dérive lente à 12 images/s, en pause quand l'onglet est caché ; le champ se densifie autour du curseur sur souris ; image fixe si `prefers-reduced-motion`. Décoratif uniquement (`aria-hidden`).
+- **Fond ASCII « topographie »** (choisi par Loïc le 11/12/2026, remplace les filets de colonnes, puis un premier champ de densité jugé pas beau) : `<canvas class="ascii-bg">` fixe derrière le contenu. Courbes de niveau d'un relief imaginaire (somme de trois ondes sinus), tracées en JetBrains Mono 14 px, interligne 18 px. Chaque courbe fait une case d'épaisseur et son caractère suit sa direction (`- \ | /`). Encre `--ink`, opacité `--ascii` (.2 en clair, .15 en sombre). Le relief dérive lentement (12 images/s, en pause quand l'onglet est caché) et se soulève autour du curseur sur souris ; image fixe si `prefers-reduced-motion`. Décoratif uniquement (`aria-hidden`).
 - **Cases pleines** : tout élément encadré a un fond opaque, pour que l'ASCII ne passe pas au travers. Cartes (`.hob`, `.gauge`, `.rcard`, nœuds du schéma « Mon rôle ») en `--paper-2` ; pastilles, filtres et bouton secondaire en `--paper`.
 - Mise en page : marge latérale 16 px sur mobile, 32 px au-delà de 900 px.
 
