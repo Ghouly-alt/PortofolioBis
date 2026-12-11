@@ -41,9 +41,11 @@ Loïc est daltonien : chaque état a un texte et un symbole (✔ terminé, ● e
 - Thème clair / sombre : révélation circulaire depuis le bouton (View Transitions API).
 - `prefers-reduced-motion` : tout est affiché directement, sans préchargement ni défilement amorti.
 
-## Grille
+## Fond et grille
 
-12 colonnes visibles en filets très légers (4 sur mobile), marge latérale 16 px sur mobile, 32 px au-delà de 900 px.
+- **Fond ASCII** (depuis le 11/12/2026, remplace les filets de colonnes) : `<canvas class="ascii-bg">` fixe derrière le contenu. Champ de densité (somme de quatre ondes sinus) rendu en JetBrains Mono 14 px, interligne 18 px, avec la palette ` .:+*#%@` (pas de tirets : ils dessinent des stries). Encre `--ink`, opacité `--ascii` (.17 en clair, .13 en sombre). Dérive lente à 12 images/s, en pause quand l'onglet est caché ; le champ se densifie autour du curseur sur souris ; image fixe si `prefers-reduced-motion`. Décoratif uniquement (`aria-hidden`).
+- **Cases pleines** : tout élément encadré a un fond opaque, pour que l'ASCII ne passe pas au travers. Cartes (`.hob`, `.gauge`, `.rcard`, nœuds du schéma « Mon rôle ») en `--paper-2` ; pastilles, filtres et bouton secondaire en `--paper`.
+- Mise en page : marge latérale 16 px sur mobile, 32 px au-delà de 900 px.
 
 ## Contenus
 
