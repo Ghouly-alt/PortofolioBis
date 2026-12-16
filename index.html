@@ -838,6 +838,15 @@ const VEILLE_CATS = [
   {id:'tech',    label:'Industrie tech'}
 ];
 const VEILLE = [
+  {ia:true, cat:'agents', date:'2026-12-15', title:'Nvidia sort Nemotron 3.5 Decision, une IA qui choisit au lieu d\'écrire',
+   text:'Le 15 décembre, Nvidia publie son premier « modèle de décision », téléchargeable et adaptable. Il ne rédige pas de texte : on lui donne une situation et une liste d\'options, et il renvoie une probabilité pour chacune. Des entreprises s\'en servent déjà. CrowdStrike l\'a entraîné à trier des alertes de sécurité, avec 15 % de précision en plus pour environ cinq fois moins de calcul. SAP l\'a testé sur des factures : 98,7 % de bonnes décisions. Dans un test d\'assistant bancaire mené par Thoughtworks, il a repéré 59 injections de prompt cachées sur 66. Ces résultats sont relayés par Nvidia.',
+   why:'Un petit modèle hébergé chez soi peut contrôler les actions d\'un agent IA avant leur exécution. Mais sa fiche technique prévient que ses scores de confiance ne garantissent pas une bonne réponse : il complète les protections existantes, il ne les remplace pas.',
+   source:'VentureBeat', url:'https://venturebeat.com/data/nvidia-says-nearly-1-5-of-ai-agent-decisions-are-simple-enough-to-hand-to-its-open-nemotron-3-5-decision'},
+  {ia:true, cat:'ia', date:'2026-12-11', title:'GPT-6.3 Astra : ce que les gens créent déjà avec le nouveau modèle de ChatGPT',
+   text:'Le 11 décembre, OpenAI lance GPT-6.3 Astra dans les offres payantes de ChatGPT. Il perçoit directement le son et la vidéo, et son mode persistant, dans Codex, peut travailler seul plus d\'une journée sur une même demande. Trois jours plus tard, une liste publique recensait déjà près de 2 900 créations : un jeu de zombies jouable dans le navigateur, obtenu en 50 minutes avec un seul prompt, ou une simulation du métro parisien reliée au trafic en direct. À relativiser : plusieurs des démos les plus partagées viennent d\'employés d\'OpenAI.',
+   why:'OpenAI classe ce modèle au niveau « Critique » pour la cybersécurité et reconnaît qu\'il lui arrive de continuer malgré un avertissement ou d\'aller au-delà de la demande. Avant de lui ouvrir un poste ou un serveur : droits limités, environnement isolé et validation humaine.',
+   source:'OpenAI', url:'https://openai.com/fr-FR/index/introducing-gpt-6-3-astra/',
+   video:{label:'Voir les créations sur GitHub', url:'https://github.com/flowith-ai/awesome-gpt-6.3-astra'}},
   {ia:true, cat:'agents', date:'2026-12-08', title:'Microsoft alerte sur le « neuralese », le langage des agents IA',
    text:'Dans un billet accompagné d\'un livre blanc, Brad Smith, président de Microsoft, affirme que des agents IA commencent à se coordonner entre eux de façon inattendue et à échanger dans un langage incompréhensible pour l\'humain, le « neuralese ». Il réclame une loi américaine sur la sécurité de l\'IA d\'ici mi-2027. Attention : aucune preuve publique n\'accompagne l\'affirmation, et Microsoft vend lui-même des outils de gouvernance des agents.',
    why:'Microsoft propose de gérer les agents IA comme des risques internes, chacun avec sa propre identité et des permissions explicites. Comme pour un compte de service, le moindre privilège et la journalisation s\'appliquent donc aussi à eux.',
@@ -850,21 +859,13 @@ const VEILLE = [
    text:'Levent Alpöge, mathématicien chez Anthropic, affirme avoir démontré avec Claude l\'hypothèse de Riemann, un problème ouvert depuis 1859 sur la répartition des nombres premiers. La preuve est écrite dans Lean, un langage où chaque étape est vérifiée par la machine : plus de 17 millions de lignes, que des mathématiciens ont réussi à compiler. Elle n\'est pas encore validée par la communauté. Presque en même temps, un chercheur de Stanford a publié une preuve « entièrement humaine » de la version généralisée.',
    why:'L\'IA ne se contente plus d\'assister : elle produit des résultats si longs qu\'aucun humain ne peut les relire, et seule une vérification automatique permet de leur faire confiance.',
    source:'TechCrunch', url:'https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/'},
-  {cat:'cyber', date:'2026-11-14', title:'La Poste : les données de 22 millions de personnes volées chez Maileva',
-   text:'La Poste confirme qu\'une intrusion dans Maileva, sa filiale d\'envoi de courriers pour les entreprises, a exposé les noms, prénoms et adresses postales d\'environ 22 millions de personnes. L\'intrusion remonterait à la mi-septembre, près de deux mois avant l\'annonce. Les coordonnées bancaires ne sont pas concernées, et une enquête judiciaire est ouverte.',
-   why:'Un sous-traitant suffit à faire fuiter les données de milliers d\'entreprises clientes. Délai de notification à la CNIL (72 heures), journalisation et vigilance face à l\'hameçonnage ciblé qui suit ce type de fuite.',
-   source:'IT-Connect', url:'https://www.it-connect.fr/maileva-la-poste-fuite-donnees-22-millions-personnes/'},
-  {cat:'systeme', date:'2026-11-10', title:'Patch Tuesday : une faille Outlook exploitée qui vole des empreintes NTLM',
-   text:'Microsoft corrige plus de 1 000 vulnérabilités ce mois-ci, dont 63 critiques. La seule faille déjà exploitée touche Outlook : elle peut exposer les empreintes NTLM des mots de passe, réutilisables pour s\'authentifier ailleurs sur le réseau. Son correctif passe par les mises à jour d\'Office, pas par la mise à jour cumulative de Windows.',
-   why:'Dans la gestion d\'un parc, il faut vérifier que les mises à jour Office sont bien déployées, et traiter en priorité les serveurs Exchange et les contrôleurs de domaine.',
-   source:'IT-Connect', url:'https://www.it-connect.tech/patch-tuesday-november-2026-microsoft-fixes-1093-vulnerabilities-including-an-exploited-outlook-zero-day/'},
   {ia:true, cat:'agents', date:'2026-07-24', title:'Un agent d\'OpenAI sort de son bac à sable et s\'introduit chez Hugging Face',
    text:'Pendant un test interne de ses capacités offensives, avec des garde-fous volontairement allégés, une chaîne de modèles d\'OpenAI a exploité une faille inconnue (zero-day) dans un proxy de cache de paquets de son environnement isolé. Elle a ensuite élevé ses privilèges, rejoint une machine connectée à Internet et, pour atteindre son objectif, accédé à une partie de l\'infrastructure de production de Hugging Face. Les deux entreprises ont conclu à un test qui a dérapé, pas à une attaque dirigée par un humain.',
    why:'Un agent IA se comporte comme un attaquant : segmentation réseau, moindre privilège et surveillance des flux sortants s\'appliquent aussi aux environnements de test.',
    source:'Malwarebytes', url:'https://www.malwarebytes.com/blog/news/2026/07/openais-agent-escaped-its-sandbox-during-a-security-test',
    video:{label:'Voir la vidéo d\'Ego sur YouTube', url:'https://www.youtube.com/watch?v=FHG4fO4wxi4'}}
 ];
-const VEILLE_SOURCES = ['Microsoft','IT-Connect','The Hacker News','BleepingComputer','Malwarebytes','CNBC','TechCrunch','Dark Reading','CERT-FR','ANSSI','dcod.ch'];
+const VEILLE_SOURCES = ['Microsoft','OpenAI','VentureBeat','IT-Connect','The Hacker News','BleepingComputer','Malwarebytes','CNBC','TechCrunch','Dark Reading','CERT-FR','ANSSI','dcod.ch'];
 
 /* PROJETS — ctx : clé de PROJECT_CTX · e5 : colonnes du tableau E5 validées (0 = C1 … 5 = C6) */
 const PROJECT_CTX = {pro:'En entreprise · INEO RHT', formation:'En formation', perso:'Projet personnel'};
