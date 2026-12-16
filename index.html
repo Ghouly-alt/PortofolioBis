@@ -693,7 +693,7 @@ dialog.panel.closing .panel-in{animation:curout .7s var(--ease) forwards}
   <section class="sec" id="projets" data-label="(02) Projets" aria-labelledby="h-projets">
     <div class="sec-h mono rv"><span>(02)</span><span>Réalisations</span><span class="r muted">Entreprise · Formation · Perso</span></div>
     <div class="p-top">
-      <h2 class="h2" id="h-projets" style="margin:0"><span class="ln"><span>Projets<sup id="pn">(08)</sup></span></span></h2>
+      <h2 class="h2" id="h-projets" style="margin:0"><span class="ln"><span>Projets<sup id="pn">(09)</sup></span></span></h2>
       <p class="rv">En entreprise, en formation et en perso. Ouvre une fiche pour le détail, ou filtre par compétence du référentiel E5.</p>
     </div>
     <div class="chips rv" id="pfilters" role="group" aria-label="Filtrer les projets par compétence E5"></div>
@@ -918,6 +918,10 @@ const VISUALS = {
     <rect x="52" y="82" width="140" height="5" fill="var(--line-s)"/><rect x="52" y="94" width="110" height="5" fill="var(--line-s)"/>
     ${[['Documents',50],['Outils',92],['Contacts',134]].map(([t,y])=>`<rect x="254" y="${y}" width="106" height="34" fill="none" stroke="var(--line-s)"/><text x="307" y="${y+21}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="${W}">${t}</text>`).join('')}
     ${[0,1,2].map(i=>`<rect x="${40+i*68}" y="128" width="60" height="38" fill="none" stroke="var(--line-s)"/>`).join('')}`,'Maquette de la page d\'accueil d\'un intranet SharePoint'),
+  elearning: svg(`<text x="20" y="28" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="2" fill="${G}">FORMATION CONTINUE</text>
+    ${box(110,44,180,44,'E-learning Equans','Cours en ligne du groupe',1)}
+    ${ln(160,88,105,124)}${ln(240,88,295,124)}
+    ${box(20,124,170,46,'Intelligence artificielle','Cours')}${box(210,124,170,46,'Cybersécurité','Cours')}`,'E-learning Equans : cours sur l\'intelligence artificielle et sur la cybersécurité'),
   parc: svg(`${box(150,18,100,40,'Serveur','',1)}${ln(200,58,200,84)}${box(130,84,140,30,'Commutateur')}
     ${[40,130,220,310].map((x,i)=>`${ln(200,114,x+25,140)}<rect x="${x}" y="140" width="50" height="32" fill="${P}" stroke="${i===2?W:'var(--line-s)'}"/><rect x="${x+8}" y="146" width="34" height="18" fill="var(--paper-2)"/>${i===2?`<rect x="${x+38}" y="134" width="16" height="16" fill="${W}"/><text x="${x+46}" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--paper)">!</text>`:''}`).join('')}
     <text x="20" y="34" font-family="JetBrains Mono,monospace" font-size="9" letter-spacing="2" fill="${G}">PARC GSB</text>
@@ -947,6 +951,9 @@ const CMR = {
   sharepoint:{c:'L\'entreprise veut développer son SharePoint interne pour regrouper informations et documents.',
       m:'Participer au développement du site, en mode projet.',
       r:'Projet en cours.'},
+  elearning:{c:'Le groupe Equans, dont fait partie INEO RHT, propose des cours en ligne à ses collaborateurs.',
+      m:'Suivre les cours sur l\'intelligence artificielle et la cybersécurité, et identifier les relais et les sachants du groupe.',
+      r:'En cours depuis le 27/08/2025, en parallèle du BTS et de l\'alternance.'},
   cisco:{c:'TP de formation sur le routage entre plusieurs réseaux.',
       m:'Configurer le routage dynamique sur des équipements Cisco, avec RIP puis OSPF.',
       r:'Routage fonctionnel entre les réseaux, vérifié par les tables de routage et des tests de connectivité.'}
@@ -1003,6 +1010,11 @@ const PROJECTS = [
    short:'Projet de développement du site SharePoint interne de l\'entreprise, mené en mode projet.',
    tech:'SharePoint Online, Microsoft 365',
    html:`<p>Je participe au <b>développement du SharePoint de l'entreprise</b>, l'espace interne qui regroupe informations et documents pour les collaborateurs. Ce projet mobilise la présence en ligne de l'organisation et le travail en mode projet.</p>`},
+  {id:'elearning', ctx:'pro', visual:'elearning', title:'E-learning Equans : IA et cybersécurité', role:'Formation continue', done:false, status:'En cours', period:'Depuis le 27/08/25', e5:[5],
+   short:'Cours en ligne du groupe Equans sur l\'intelligence artificielle et la cybersécurité, suivis pendant mon alternance.',
+   tech:'E-learning Equans',
+   html:`<p>Je suis les <b>cours en ligne du groupe Equans</b>, dont fait partie INEO RHT. Ils portent sur l'<b>intelligence artificielle</b> et la <b>cybersécurité</b>.</p>
+<p>C'est aussi un moyen d'identifier les <b>relais</b> et les <b>sachants</b> du groupe : les personnes vers qui me tourner sur un sujet précis.</p>`},
   {id:'ap1', ctx:'formation', visual:'supervision', title:'AP 1 · Supervision Prometheus / Grafana', role:'Supervision', done:true, status:'Terminé', period:'12/11/26 – 26/11/26', e5:[0,3,4],
    short:'Supervision de l\'infrastructure GSBLOLO : ClamAV, ClamUI et Active Directory, avec tableaux de bord et alertes Grafana.',
    tech:'Proxmox VE, Debian 12, Prometheus, node_exporter, clamav_exporter, windows_exporter, Grafana, LDAP (Active Directory), Bash, cron',
@@ -1064,7 +1076,7 @@ const E5_ROWS = [
   {t:'Gestion du parc : commandes des nouveaux arrivants, adaptation des moyens, respect des règles internes, gestion des incidents matériel, suivi des accès serveurs (dont sauvegarde)', d:'27/08/25 – en cours', on:[0]},
   {p:'tickets', t:'Système de gestion de tickets via formulaire SharePoint', d:'—', on:[1]},
   {t:'Kiséo (prise en main admin, migration des comptes) — Migration NEO', d:'26/02/26 – 19/04/26', on:[4]},
-  {t:'E-learning Equans : identification de relais / sachants dans le monde Equans', d:'27/08/25 – en cours', on:[5]},
+  {p:'elearning', t:'E-learning Equans (cours sur l\'IA et la cybersécurité) : identification de relais / sachants dans le monde Equans', d:'27/08/25 – en cours', on:[5]},
   {p:'sharepoint', t:'Projet de développement du SharePoint de l\'entreprise', d:'23/05/26 – en cours', on:[2,3]},
   {sep:'Réalisations en milieu professionnel — seconde année'},
   {p:'nas', t:'NAS de sauvegarde des archives (Synology, environ 10 To) : comptes, groupes, dossiers partagés et droits d\'accès', d:'2026 – terminé', on:[0,3,4]},
