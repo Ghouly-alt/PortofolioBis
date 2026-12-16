@@ -311,10 +311,15 @@ table.e5{width:100%;border-collapse:collapse;min-width:900px;font-size:15.5px}
 .rline{display:none}
 @media (min-width:900px){
   .route.pinned{height:var(--rh,300vh)}
-  .route.pinned .route-pin{position:sticky;top:0;height:100vh;padding-top:120px;overflow:hidden;display:flex;flex-direction:column}
+  /* Tailles liées à la hauteur (vh) : tout le bloc doit tenir dans l'écran, sinon les cartes sont coupées en bas */
+  .route.pinned .route-pin{position:sticky;top:0;height:100vh;padding-top:clamp(66px,12vh,120px);padding-bottom:clamp(18px,4vh,60px);overflow:hidden;display:flex;flex-direction:column}
+  .route.pinned .route-pin>*{flex-shrink:0}
+  .route.pinned .sec-h{margin-bottom:clamp(12px,3vh,34px)}
+  .route.pinned .h2{font-size:min(clamp(52px,10.5vw,170px),18vh)}
   .route.pinned .route-track{display:flex;gap:var(--gap);width:max-content;will-change:transform;margin-top:auto;margin-bottom:auto}
-  .route.pinned .rcard{width:min(460px,34vw);min-height:min(440px,52vh)}
-  .route.pinned .rline{display:block;position:relative;height:1px;background:var(--line-s);margin-bottom:30px}
+  .route.pinned .rcard{width:min(460px,34vw);min-height:min(440px,50vh);padding:clamp(16px,3vh,24px);gap:clamp(8px,1.8vh,14px)}
+  .route.pinned .rcard .num{font-size:min(clamp(70px,8vw,130px),13vh)}
+  .route.pinned .rline{display:block;position:relative;height:1px;background:var(--line-s);margin-bottom:clamp(12px,3vh,30px)}
   .rline i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
   .route:not(.pinned) .route-track{grid-template-columns:repeat(3,1fr)}
 }
@@ -764,7 +769,7 @@ dialog.panel.closing .panel-in{animation:curout .7s var(--ease) forwards}
   <section class="route" id="route" data-label="(07) Feuille de route" aria-labelledby="h-route">
     <div class="route-pin">
       <div class="sec-h mono rv"><span>(07)</span><span>Feuille de route</span><span class="r muted">Du BTS à l'international</span></div>
-      <h2 class="h2" id="h-route" style="margin-bottom:24px"><span class="ln"><span>La <em>suite</em><span class="dot">.</span></span></span></h2>
+      <h2 class="h2" id="h-route" style="margin-bottom:clamp(12px,2.6vh,24px)"><span class="ln"><span>La <em>suite</em><span class="dot">.</span></span></span></h2>
       <div class="rline" aria-hidden="true"><i id="rline"></i></div>
       <div class="route-track" id="rtrack">
         <article class="rcard now"><span class="num">01</span><span class="st mono">● En cours</span><h3>BTS SIO option SISR</h3><p>Nexa Digital School, en alternance chez INEO RHT (2025 – 2027).</p></article>
@@ -1443,7 +1448,9 @@ $$('main [data-label]').forEach(s=>so.observe(s));
 const route=$('#route'), rtrack=$('#rtrack'), rline=$('#rline');
 const wide=matchMedia('(min-width:900px)');
 function layoutRoute(){
-  const pinned=wide.matches&&!REDUCED; route.classList.toggle('pinned',pinned);
+  let pinned=wide.matches&&!REDUCED; route.classList.toggle('pinned',pinned);
+  // Écran trop bas (petit portable, zoom du navigateur) : on repasse en grille plutôt que de couper les cartes
+  if(pinned&&rtrack.parentElement.scrollHeight>rtrack.parentElement.clientHeight+1){pinned=false; route.classList.remove('pinned')}
   // Largeur utile = largeur du bloc épinglé (hors barre de défilement) moins ses marges : la dernière carte s'arrête bien au bord
   if(pinned){const pin=rtrack.parentElement, cs=getComputedStyle(pin);
     const dist=rtrack.scrollWidth-(pin.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight));
